@@ -59,7 +59,7 @@ position = Vector2(0.099999905, 0)
 scale = Vector2(5.085, 5)
 sprite_frames = SubResource("SpriteFrames_b7koy")
 animation = &"slime"
-frame_progress = 0.5125252
+frame_progress = 0.93491966
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_ulb22")
