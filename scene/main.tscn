@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://bwpyc70qh8eab"]
+[gd_scene load_steps=6 format=3 uid="uid://bwpyc70qh8eab"]
 
 [ext_resource type="PackedScene" uid="uid://bu2lqrmw0kvhm" path="res://scene/player.tscn" id="1_itxqv"]
 [ext_resource type="Script" uid="uid://duuk1d6iuv2js" path="res://script/main.gd" id="1_v0l8b"]
 [ext_resource type="PackedScene" uid="uid://ckxp0vwi1dokc" path="res://scene/enemy.tscn" id="2_wp4xf"]
+[ext_resource type="PackedScene" uid="uid://cnu8mcm0ea10r" path="res://scene/hud.tscn" id="4_brvut"]
 
 [sub_resource type="Curve2D" id="Curve2D_itxqv"]
 _data = {
@@ -33,7 +34,10 @@ curve = SubResource("Curve2D_itxqv")
 
 [node name="mobSpawnLocation" type="PathFollow2D" parent="mobPath"]
 
+[node name="Hud" parent="." instance=ExtResource("4_brvut")]
+
 [connection signal="hit" from="player" to="." method="game_over"]
 [connection signal="timeout" from="mobTimer" to="." method="_on_mob_timer_timeout"]
 [connection signal="timeout" from="scoreTimer" to="." method="_on_score_timer_timeout"]
 [connection signal="timeout" from="startTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="start_game" from="Hud" to="." method="new_game"]

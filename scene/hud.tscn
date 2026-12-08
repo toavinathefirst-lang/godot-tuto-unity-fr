@@ -58,3 +58,6 @@ text = "START
 [node name="messageTimer" type="Timer" parent="."]
 wait_time = 2.0
 one_shot = true
+
+[connection signal="pressed" from="startButton" to="." method="_on_start_button_pressed"]
+[connection signal="timeout" from="messageTimer" to="." method="_on_message_timer_timeout"]

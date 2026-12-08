@@ -6,21 +6,18 @@ var score
 func _ready() -> void:
 	pass
 	#new_game()
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
 func game_over() -> void:
 	$scoreTimer.stop()
 	$mobTimer.stop()
+	$Hud.show_game_over()
 	
 func new_game():
+	
 	score=0
 	$player.start($startPosition.position)
 	$startTimer.start()
+	$Hud.update_score(score)
+	$Hud.show_message("GET READY")
 
 
 func _on_start_timer_timeout() -> void:
@@ -29,6 +26,7 @@ func _on_start_timer_timeout() -> void:
 	
 func _on_score_timer_timeout() -> void:
 	score+=1
+	$Hud.update_score(score)
 
 func _on_mob_timer_timeout() -> void:
 	var mob = mob_scene.instantiate()
