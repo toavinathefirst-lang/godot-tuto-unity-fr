@@ -44,7 +44,7 @@ metadata/_edit_group_ = true
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_4qnqm")
 animation = &"up"
-frame_progress = 0.4375963
+frame_progress = 0.79289967
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_ct4mp")
