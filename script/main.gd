@@ -1,18 +1,17 @@
 extends Node
 @export var mob_scene :PackedScene
 var score 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
-	#new_game()
 func game_over() -> void:
+	$gameOverSound.volume_db = -8
+	$music.stop()
+	$gameOverSound.play()
 	$scoreTimer.stop()
 	$mobTimer.stop()
 	$Hud.show_game_over()
 	
 func new_game():
-	
+	$music.volume_db = -12
+	$music.play()
 	score=0
 	$player.start($startPosition.position)
 	$startTimer.start()
